@@ -1,12 +1,32 @@
-name: github-release
+name: release
+permissions: {}
 
 on:
-  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+concurrency:
+  group: release-please-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
-  release:
-    uses: wittdennis/pipelines/.github/workflows/cog-release.yaml@fc377fc6823958ce61346323a924b0ad16e5d1dc # 3.0.1
-    with:
-      release-app-client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
-    secrets:
-      release-app-private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+  release-please:
+    runs-on: ubuntu-26.04
+    permissions: {}
+    steps:
+      - name: create app token
+        id: app-token
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+
+      - name: run release-please
+        uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5.0.4
+        with:
+          token: ${{ steps.app-token.outputs.token }}
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
