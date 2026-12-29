@@ -21,7 +21,7 @@ jobs:
           persist-credentials: false
 
       - name: run tests
-        run: /opt/hermes/.venv/bin/python tests/test_kagi.py
+        run: /opt/hermes/.venv/bin/python -m unittest discover -s tests
 
       - name: validate plugin
         run: |

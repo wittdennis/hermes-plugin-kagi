@@ -114,6 +114,3 @@ class KagiTest(unittest.TestCase):
         failure = "Kagi extract returned HTTP 500"
         self.assertEqual(self.extract([A, B], (500, "")), [(A, A, "", failure), (B, B, "", failure)])
         self.assertEqual(len(self.requests), 1)
-
-
-unittest.main()
