@@ -1,5 +1,5 @@
 name: kagi
-version: 0.0.0 # x-release-please-version
+version: 1.0.0 # x-release-please-version
 manifest_version: 2
 requires_hermes: ">=1.1.2"
 description: Kagi as the backend of the built-in web_search and web_extract tools.
