@@ -1,0 +1,29 @@
+name: test
+permissions: {}
+
+on:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-26.04
+    permissions:
+      contents: read
+    container:
+      image: docker.io/nousresearch/hermes-agent:v1.1.2@sha256:9f8dd7b15c93167a77a9fc0b72eca822d1ff35c322f5cdd0381c3bb18ca3d312
+    env:
+      HERMES_HOME: /tmp/hermes
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - name: checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: run tests
+        run: /opt/hermes/.venv/bin/python tests/test_kagi.py
+
+      - name: validate plugin
+        run: |
+          mkdir -p "$HERMES_HOME"
+          /opt/hermes/.venv/bin/hermes plugins validate . --require-sdk
