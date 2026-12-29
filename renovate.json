@@ -2,5 +2,11 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "local>wittdennis/renovate-config"
+  ],
+  "packageRules": [
+    {
+      "matchPackageNames": ["docker.io/nousresearch/hermes-agent"],
+      "automerge": true
+    }
   ]
 }

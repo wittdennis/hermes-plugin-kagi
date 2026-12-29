@@ -30,10 +30,11 @@ To use Kagi for only one of the tools, set `web.search_backend` or `web.extract_
 
 ## Development
 
-The tests need the Python environment of Hermes:
+The tests need the Python environment of Hermes. This runs them in the image that CI uses:
 
 ```sh
+image="$(sed -n 's/^ *image: //p' .github/workflows/test.yaml)"
 podman run --rm -v "$PWD:/plugin:ro,z" -e PYTHONDONTWRITEBYTECODE=1 \
   --entrypoint /opt/hermes/.venv/bin/python \
-  docker.io/nousresearch/hermes-agent:v1.1.2 -m unittest discover -s /plugin/tests
+  "$image" -m unittest discover -s /plugin/tests
 ```
