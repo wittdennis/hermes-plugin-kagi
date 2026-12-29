@@ -1,0 +1,12 @@
+name: github-release
+
+on:
+  workflow_dispatch:
+
+jobs:
+  release:
+    uses: wittdennis/pipelines/.github/workflows/cog-release.yaml@fc377fc6823958ce61346323a924b0ad16e5d1dc # 3.0.1
+    with:
+      release-app-client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
+    secrets:
+      release-app-private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
