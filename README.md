@@ -35,5 +35,5 @@ The tests need the Python environment of Hermes:
 ```sh
 podman run --rm -v "$PWD:/plugin:ro,z" -e PYTHONDONTWRITEBYTECODE=1 \
   --entrypoint /opt/hermes/.venv/bin/python \
-  docker.io/nousresearch/hermes-agent:v1.1.2 /plugin/tests/test_kagi.py
+  docker.io/nousresearch/hermes-agent:v1.1.2 -m unittest discover -s /plugin/tests
 ```
